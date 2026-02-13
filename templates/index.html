@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IA - Aprovação Escolar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎓 Sistema de Aprovação</h1>
+
+        <form method="POST">
+            <input type="number" step="0.1" name="nota" placeholder="Digite a nota" required>
+            <input type="number" step="0.1" name="frequencia" placeholder="Digite a frequência (%)" required>
+            <button type="submit">Analisar</button>
+        </form>
+
+        {% if previsao %}
+            <div class="resultado">
+                <p>{{ previsao }}</p>
+                <p>Precisão do modelo: {{ precisao }}%</p>
+                <p>{{ explicacao }}</p>
+                <img src="{{ url_for('static', filename='arvore.png') }}" width="100%">
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
